@@ -1,0 +1,33 @@
+{
+  "name": "hypercroissance",
+  "productName": "Hypercroissance",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Jeu de gestion d'entreprise : faites exploser votre fortune.",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "electron": "npm run build && electron .",
+    "mac": "npm run build && node scripts/package-mac.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "electron": "^45.6.1",
+    "oxlint": "^1.81.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0"
+  }
+}

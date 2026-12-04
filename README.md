@@ -1,5 +1,9 @@
 # Comptoir & Commissions — 1899
 
+> 🆕 Le dépôt contient aussi **[Hypercroissance](hypercroissance/README.md)**, un jeu de gestion
+> d'entreprise moderne (restauration, SaaS, industrie, immobilier & finance),
+> jouable dans le navigateur ou en application macOS.
+
 Jeu de stratégie économique solo, ambiance USA fin XIXe siècle. Vous incarnez un
 marchand qui ne possède aucune marchandise : vous construisez un réseau de
 routes commerciales entre villes et prélevez une commission sur tout ce qui y
