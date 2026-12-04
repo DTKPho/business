@@ -6,7 +6,7 @@ import { GreyScreen } from './components/GreyScreen'
 import { HelpScreen } from './components/HelpScreen'
 import { JournalScreen } from './components/JournalScreen'
 import { MarketScreen } from './components/MarketScreen'
-import { DilemmaModal, GameOverModal, ReportModal } from './components/Modals'
+import { ConfirmModal, DilemmaModal, GameOverModal, ReportModal } from './components/Modals'
 import { NewBusinessScreen } from './components/NewBusinessScreen'
 import { NewGame } from './components/NewGame'
 import { PersonalScreen } from './components/PersonalScreen'
@@ -57,6 +57,7 @@ export default function App() {
           <ReportModal />
           <DilemmaModal />
           <GameOverModal />
+          <ConfirmModal />
         </div>
       )}
       <div className="toasts" aria-live="polite">

@@ -45,6 +45,9 @@ interface Store {
   toasts: Toast[]
   scores: ScoreEntry[]
   showReport: boolean
+  confirm: { text: string; onYes: () => void } | null
+  ask: (text: string, onYes: () => void) => void
+  closeConfirm: () => void
   start: (o: NewGameOptions) => void
   run: (fn: (g: Game) => string | void, success?: string) => boolean
   nextMonth: () => void
@@ -91,6 +94,10 @@ export const useStore = create<Store>((set, get) => ({
   toasts: [],
   scores: loadScores(),
   showReport: false,
+  confirm: null,
+
+  ask: (text, onYes) => set({ confirm: { text, onYes } }),
+  closeConfirm: () => set({ confirm: null }),
 
   start: (o) => {
     const g = newGame(o)
@@ -139,7 +146,11 @@ export const useStore = create<Store>((set, get) => ({
         reason: g.over.reason,
       }
       const scores = [...get().scores, entry].sort((a, b) => b.score - a.score).slice(0, 30)
-      localStorage.setItem(SCORES_KEY, JSON.stringify(scores))
+      try {
+        localStorage.setItem(SCORES_KEY, JSON.stringify(scores))
+      } catch {
+        /* stockage indisponible */
+      }
       set({ scores })
     }
   },

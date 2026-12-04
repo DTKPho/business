@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { KIND_INFO, KIND_ROLES, ROLES } from '../../data/catalog'
 import { bankNeeds, fundNeeds } from '../../game/finance'
 import { setStaff } from '../../game/group'
@@ -86,36 +87,48 @@ export function BusinessScreen({ bizId }: { bizId: string }) {
   const g = useGame()
   const run = useStore((s) => s.run)
   const setView = useStore((s) => s.setView)
+  const ask = useStore((s) => s.ask)
+  const [renaming, setRenaming] = useState<string | null>(null)
   const b = g.businesses.find((x) => x.id === bizId)
   if (!b) return <div className="page muted">Cette activité n&apos;existe plus.</div>
   const r = recent(b, 1)
   const h = b.history.slice(-36)
   const labels = h.map((p) => shortLabel(g, p.turn))
 
-  const rename = () => {
-    const name = window.prompt('Nouveau nom', b.name)
+  const saveName = () => {
+    const name = renaming?.trim()
     if (name) run((x) => void (x.businesses.find((y) => y.id === b.id)!.name = name))
+    setRenaming(null)
   }
 
   return (
     <div className="page">
       <div className="page-head">
-        <h1>
-          {KIND_INFO[b.kind].emoji} {b.name} <span className="muted small">{KIND_INFO[b.kind].name}</span>
-        </h1>
+        {renaming !== null ? (
+          <div className="inline">
+            <input autoFocus value={renaming} onChange={(e) => setRenaming(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && saveName()} />
+            <Btn small kind="primary" onClick={saveName}>
+              OK
+            </Btn>
+          </div>
+        ) : (
+          <h1>
+            {KIND_INFO[b.kind].emoji} {b.name} <span className="muted small">{KIND_INFO[b.kind].name}</span>
+          </h1>
+        )}
         <div className="head-actions">
-          <Btn small kind="ghost" onClick={rename}>
+          <Btn small kind="ghost" onClick={() => setRenaming(b.name)}>
             Renommer
           </Btn>
           <Btn
             small
             kind="danger"
-            onClick={() => {
-              if (window.confirm(`Céder ${b.name} pour ${money(b.valuation * 0.75)} ? (décote de 25 % pour vente rapide)`)) {
+            onClick={() =>
+              ask(`Céder ${b.name} pour ${money(b.valuation * 0.75)} ? (décote de 25 % pour vente rapide)`, () => {
                 run((x) => sellBusiness(x, b.id))
                 setView({ id: 'dashboard' })
-              }
-            }}
+              })
+            }
           >
             Céder l&apos;activité
           </Btn>

@@ -15,7 +15,7 @@ import {
   stockValue,
   upgradeLine,
 } from '../../game/industry'
-import { useGame } from '../../game/store'
+import { useGame, useStore } from '../../game/store'
 import type { Business } from '../../game/types'
 import { money, num } from '../../ui/format'
 import { Btn, Card, Meter, MoneyInput, Row, Slider, Toggle } from '../ui'
@@ -25,6 +25,7 @@ export function IndustryView({ b }: { b: Business }) {
   const g = useGame()
   const ind = b.industry!
   const act = useBizRun(b.id)
+  const ask = useStore((s) => s.ask)
   const [newLine, setNewLine] = useState<Record<string, string>>({})
   const [buyQty, setBuyQty] = useState<Record<string, number>>({})
   const products = PRODUCTS.filter((p) => ind.factories.some((f) => f.lines.some((l) => l.productId === p.id)) || (ind.stock[p.id] ?? 0) > 0)
@@ -114,7 +115,7 @@ export function IndustryView({ b }: { b: Business }) {
                             Automatiser ({money(p.lineCost * 0.6 * l.level)})
                           </Btn>
                         )}{' '}
-                        <Btn small kind="ghost" onClick={() => window.confirm(`Revendre cette ligne pour ${money(lineValue(l) * 0.3)} ?`) && act((gg, x) => sellLine(gg, x, l.id))}>
+                        <Btn small kind="ghost" onClick={() => ask(`Revendre cette ligne pour ${money(lineValue(l) * 0.3)} ?`, () => act((gg, x) => sellLine(gg, x, l.id)))}>
                           Vendre
                         </Btn>
                       </td>

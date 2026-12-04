@@ -8,6 +8,7 @@ import { Btn, Card, Kpi, Meter, MoneyInput, Row, Slider } from './ui'
 export function GreyScreen() {
   const g = useGame()
   const run = useStore((s) => s.run)
+  const ask = useStore((s) => s.ask)
   const [amount, setAmount] = useState(50_000)
   const il = g.illegal
   const legal = execPower(g, 'legal')
@@ -48,7 +49,7 @@ export function GreyScreen() {
             <Row label="Montant">
               <MoneyInput value={amount} onChange={setAmount} />
             </Row>
-            <Btn kind="danger" onClick={() => window.confirm('Vraiment ?') && run((x) => siphon(x, amount))}>
+            <Btn kind="danger" onClick={() => ask('Vraiment ?', () => run((x) => siphon(x, amount)))}>
               Virer sur un compte offshore
             </Btn>
           </Card>

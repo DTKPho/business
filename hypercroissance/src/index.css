@@ -1003,6 +1003,13 @@ select {
 .modal h2 {
   margin: 0;
 }
+.modal.confirm {
+  width: min(440px, 100%);
+}
+.modal.confirm p {
+  margin: 0;
+  font-size: 15px;
+}
 .modal-actions {
   display: flex;
   justify-content: flex-end;

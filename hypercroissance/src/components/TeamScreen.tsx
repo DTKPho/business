@@ -28,6 +28,7 @@ function ExecCard({ e, action }: { e: Executive; action: React.ReactNode }) {
 export function TeamScreen() {
   const g = useGame()
   const run = useStore((s) => s.run)
+  const ask = useStore((s) => s.ask)
   const positions = Object.keys(POSITIONS) as ExecPosition[]
   return (
     <div className="page">
@@ -42,7 +43,7 @@ export function TeamScreen() {
                 key={p}
                 e={e}
                 action={
-                  <Btn small kind="ghost" onClick={() => window.confirm(`Licencier ${e.name} ?`) && run((x) => fireExec(x, e.id))}>
+                  <Btn small kind="ghost" onClick={() => ask(`Licencier ${e.name} ?`, () => run((x) => fireExec(x, e.id)))}>
                     Se séparer
                   </Btn>
                 }

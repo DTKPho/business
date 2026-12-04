@@ -8,6 +8,7 @@ import { money } from '../ui/format'
 export function SettingsScreen() {
   const g = useGame()
   const run = useStore((s) => s.run)
+  const ask = useStore((s) => s.ask)
   const exit = useStore((s) => s.exitToMenu)
   const importSave = useStore((s) => s.importSave)
   const toast = useStore((s) => s.toast)
@@ -50,13 +51,24 @@ export function SettingsScreen() {
           <div className="inline">
             <Btn onClick={exportSave}>Exporter (.json)</Btn>
             <Btn onClick={onImport}>Importer…</Btn>
+            <Btn
+              kind="ghost"
+              onClick={() =>
+                navigator.clipboard.writeText(JSON.stringify(g)).then(
+                  () => toast('Sauvegarde copiée dans le presse-papiers.'),
+                  () => toast('Copie impossible ici.', 'error'),
+                )
+              }
+            >
+              Copier la sauvegarde
+            </Btn>
           </div>
           <hr />
           <div className="inline">
-            <Btn kind="ghost" onClick={() => window.confirm('Partir à la retraite maintenant ? Votre score sera calculé sur la situation actuelle.') && run((x) => quitGame(x))}>
+            <Btn kind="ghost" onClick={() => ask('Partir à la retraite maintenant ? Votre score sera calculé sur la situation actuelle.', () => run((x) => quitGame(x)))}>
               Prendre sa retraite (finir la partie)
             </Btn>
-            <Btn kind="danger" onClick={() => window.confirm('Abandonner cette partie sans enregistrer de score ?') && exit()}>
+            <Btn kind="danger" onClick={() => ask('Abandonner cette partie sans enregistrer de score ?', () => exit())}>
               Abandonner
             </Btn>
           </div>

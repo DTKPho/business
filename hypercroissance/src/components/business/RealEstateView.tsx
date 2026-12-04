@@ -1,7 +1,7 @@
 import { CONDITION_NAMES, PROPERTY_TYPES } from '../../data/catalog'
 import { execPower } from '../../game/modifiers'
 import { buyFees, buyListing, constructionCostM2, indexedRent, launchProject, newLotPrice, propertyValue, renovate, renovationCost, sellFees, sellProperty } from '../../game/realestate'
-import { useGame } from '../../game/store'
+import { useGame, useStore } from '../../game/store'
 import type { Business } from '../../game/types'
 import { money, num, pct } from '../../ui/format'
 import { Btn, Card, Kpi, Meter } from '../ui'
@@ -13,6 +13,7 @@ export function RealEstateView({ b }: { b: Business }) {
   const g = useGame()
   const re = b.realestate!
   const act = useBizRun(b.id)
+  const ask = useStore((s) => s.ask)
   const totalValue = re.properties.reduce((s, p) => s + propertyValue(g, p), 0)
   const rented = re.properties.filter((p) => p.rented).length
   const discount = 1 - 0.02 * execPower(g, 'cio')
@@ -101,7 +102,7 @@ export function RealEstateView({ b }: { b: Business }) {
                         Rénover ({money(renovationCost(p))})
                       </Btn>
                     )}{' '}
-                    <Btn small kind="ghost" onClick={() => window.confirm(`Vendre ce bien pour environ ${money(value * (1 - sellFees))} ?`) && act((gg, x) => sellProperty(gg, x, p.id))}>
+                    <Btn small kind="ghost" onClick={() => ask(`Vendre ce bien pour environ ${money(value * (1 - sellFees))} ?`, () => act((gg, x) => sellProperty(gg, x, p.id)))}>
                       Vendre
                     </Btn>
                   </td>

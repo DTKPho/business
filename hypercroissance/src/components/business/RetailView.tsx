@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { LOCATIONS, QUALITY_COST, QUALITY_NAMES } from '../../data/catalog'
 import { closeSite, conceptOf, franchiseUnlocked, locationOf, openSite, siteOpenCost, siteRent } from '../../game/retail'
+import { useStore } from '../../game/store'
 import type { Business } from '../../game/types'
 import { money, num, stars } from '../../ui/format'
 import { Btn, Card, Meter, MoneyInput, Row, Slider, Toggle } from '../ui'
@@ -10,6 +11,7 @@ export function RetailView({ b }: { b: Business }) {
   const r = b.retail!
   const c = conceptOf(b)
   const act = useBizRun(b.id)
+  const ask = useStore((s) => s.ask)
   const [loc, setLoc] = useState('centre')
   return (
     <>
@@ -87,7 +89,7 @@ export function RetailView({ b }: { b: Business }) {
                 <td className="r">{money(s.lastRevenue)}</td>
                 <td className="r">{money(siteRent(b, s.location))}</td>
                 <td className="r">
-                  <Btn small kind="ghost" onClick={() => window.confirm('Fermer cet établissement ? Vous récupérez 20 % du coût d’ouverture.') && act((g, x) => closeSite(g, x, s.id))}>
+                  <Btn small kind="ghost" onClick={() => ask('Fermer cet établissement ? Vous récupérez 20 % du coût d’ouverture.', () => act((g, x) => closeSite(g, x, s.id)))}>
                     Fermer
                   </Btn>
                 </td>

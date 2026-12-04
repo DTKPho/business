@@ -123,3 +123,30 @@ export function GameOverModal() {
     </div>
   )
 }
+
+export function ConfirmModal() {
+  const c = useStore((s) => s.confirm)
+  const close = useStore((s) => s.closeConfirm)
+  if (!c) return null
+  return (
+    <div className="modal-bg" onClick={close}>
+      <div className="modal confirm" onClick={(e) => e.stopPropagation()}>
+        <p>{c.text}</p>
+        <div className="modal-actions">
+          <Btn kind="ghost" onClick={close}>
+            Annuler
+          </Btn>
+          <Btn
+            kind="primary"
+            onClick={() => {
+              close()
+              c.onYes()
+            }}
+          >
+            Confirmer
+          </Btn>
+        </div>
+      </div>
+    </div>
+  )
+}
